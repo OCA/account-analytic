@@ -28,18 +28,3 @@ class ProductTemplate(models.Model):
             "expense": self.expense_analytic_account_id
             or self.categ_id.expense_analytic_account_id,
         }
-
-
-class ProductCategory(models.Model):
-    _inherit = "product.category"
-
-    income_analytic_account_id = fields.Many2one(
-        "account.analytic.account",
-        string="Income Analytic Account",
-        company_dependent=True,
-    )
-    expense_analytic_account_id = fields.Many2one(
-        "account.analytic.account",
-        string="Expense Analytic Account",
-        company_dependent=True,
-    )
