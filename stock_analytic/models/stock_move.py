@@ -70,16 +70,19 @@ class StockMove(models.Model):
         operation type.
         """
         self.ensure_one()
-        if (
+        return not (
             self._is_in()
             and self._is_returned(valued_type="in")
             or self._is_out()
             and self._is_returned(valued_type="out")
             or self.company_id.anglo_saxon_accounting
             and self._is_dropshipped_returned()
-        ):
-            return False
-        return True
+        )
+
+    def action_scrap(self):
+        return super(
+            StockMove, self.with_context(validate_analytic=True)
+        ).action_scrap()
 
     def _action_done(self, cancel_backorder=False):
         for move in self:
