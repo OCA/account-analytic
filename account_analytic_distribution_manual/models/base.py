@@ -41,7 +41,7 @@ class AnalyticMixin(models.AbstractModel):
             # Now, attributes need to be set directly on the 'field_element'.
             # If they are passed through 'field_options', it won't work correctly.
             field_element.set(attribute, "1")
-            new_arch, new_models = View.postprocess_and_fields(field_element, res_model)
+            _arch, new_models = View.postprocess_and_fields(field_element, res_model)
             _merge_view_fields(all_models, new_models)
             return field_element
 

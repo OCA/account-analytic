@@ -2,13 +2,13 @@ import {AnalyticDistribution} from "@analytic/components/analytic_distribution/a
 import {AutoComplete} from "@web/core/autocomplete/autocomplete";
 import {_t} from "@web/core/l10n/translation";
 import {patch} from "@web/core/utils/patch";
-const {useState} = owl;
+import {proxy} from "@odoo/owl";
 
 patch(AnalyticDistribution.prototype, {
     setup() {
         super.setup(...arguments);
         this.manual_distribution_by_id = {};
-        this.state_manual_distribution = useState({
+        this.state_manual_distribution = proxy({
             id: this.props.record.data.manual_distribution_id?.id || 0,
             label: "",
             analytic_distribution: [],
@@ -50,6 +50,7 @@ patch(AnalyticDistribution.prototype, {
             },
         });
         if (this.props.multi_edit) {
+            await this.props.record.model.root.load();
             await this.jsonToData(this.props.record.data[this.props.name]);
             this.initialFormattedData = this.state.formattedData;
             this.state.formattedData = [];
@@ -84,14 +85,12 @@ patch(AnalyticDistribution.prototype, {
     },
 
     planSummaryTags() {
-        let tags = super.planSummaryTags(...arguments);
+        const tags = super.planSummaryTags(...arguments);
         if (this.state_manual_distribution.id) {
-            // Remove the delete button from tags
-            // it will be added only to the manual distribution tag
-            /* eslint-disable-next-line no-unused-vars */
-            tags = tags.map(({onDelete, ...rest}) => rest);
             tags.unshift({
+                id: "manual_distribution",
                 text: this.state_manual_distribution.label,
+                onClick: (ev) => this.tagClicked(ev),
                 onDelete: this.editingRecord ? () => this.deleteManualTag() : undefined,
             });
         }
@@ -193,15 +192,20 @@ patch(AnalyticDistribution.prototype, {
             };
             for (const id of ids) {
                 const account = analyticAccountDict[id];
-
                 if (account) {
-                    lineToAdd.analyticAccounts.push({
+                    const planId = account.root_plan_id[0];
+                    let planColumn = lineToAdd.analyticAccounts.find(
+                        (plan) => plan.planId === planId
+                    );
+                    if (!planColumn) {
+                        planColumn = {planId, planName: account.root_plan_id[1]};
+                        lineToAdd.analyticAccounts.push(planColumn);
+                    }
+                    Object.assign(planColumn, {
                         accountId: id,
                         accountDisplayName: account.display_name,
-                        planColor: account.color,
-                        accountRootPlanId: account.root_plan_id[0],
-                        planId: account.root_plan_id[0],
-                        planName: account.root_plan_id[1],
+                        accountColor: account.color,
+                        accountRootPlanId: planId,
                     });
                 }
             }

@@ -32,7 +32,7 @@ registry.category("web_tour.tours").add("account_analytic_distribution_manual", 
             trigger: '.ui-menu-item a:contains("partner_a")',
             run: "click",
         },
-        // In Odoo 19 the product_id column is optional="conditional" (hidden
+        // Since Odoo 19 the product_id column is optional="conditional" (hidden
         // by default), so enable it before adding a line.
         {
             content: "Open line fields list",
@@ -52,19 +52,13 @@ registry.category("web_tour.tours").add("account_analytic_distribution_manual", 
         {
             content: "Add items",
             trigger:
-                'div[name="invoice_line_ids"] .o_field_x2many_list_row_add a:contains("Add a line")',
-            run: "click",
-        },
-        {
-            content: "Select product_a",
-            trigger:
-                'div[name="invoice_line_ids"] .o_selected_row .o_list_many2one[name="product_id"] input',
+                'div[name="invoice_line_ids"] .o_field_x2many_list_row_add button:contains("Add a line")',
             run: "click",
         },
         {
             content: "Type product_a",
             trigger:
-                'div[name="invoice_line_ids"] .o_selected_row .o_list_many2one[name="product_id"] input',
+                'div[name="invoice_line_ids"] .o_selected_row div[name="product_id"] input',
             run: "edit product_a",
         },
         {

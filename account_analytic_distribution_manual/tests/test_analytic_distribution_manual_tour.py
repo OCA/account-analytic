@@ -9,7 +9,7 @@ from odoo.addons.account_analytic_distribution_manual.tests.common import (
 )
 
 
-@tagged("post_install", "-at_install", "mi_tag")
+@tagged("post_install", "-at_install")
 class TestAnalyticDistributionManual(DistributionManualCommon, HttpCase):
     @classmethod
     def setUpClass(cls):
