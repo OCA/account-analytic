@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="ir_cron_analytic_full_cost_daily_lines" model="ir.cron">
+        <field name="name">Analytic Full Cost: Daily Recompute</field>
+        <field name="model_id" ref="analytic.model_account_analytic_plan" />
+        <field name="state">code</field>
+        <field name="code">model._cron_recompute_full_cost()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+</odoo>
