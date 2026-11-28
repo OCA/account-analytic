@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_analytic_line_tree_full_cost" model="ir.ui.view">
+        <field name="name">account.analytic.line.tree.full.cost</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_line_tree" />
+        <field name="arch" type="xml">
+            <field name="amount" position="after">
+                <field name="full_cost_amount" sum="Net Margin" optional="show" />
+                <field
+                    name="full_cost_multiplier_snapshot"
+                    digits="[16, 4]"
+                    optional="hide"
+                />
+                <field name="full_cost_role" optional="hide" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_account_analytic_line_form_full_cost" model="ir.ui.view">
+        <field name="name">account.analytic.line.form.full.cost</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_line_form" />
+        <field name="arch" type="xml">
+            <field name="amount" position="after">
+                <field name="full_cost_amount" />
+                <field name="full_cost_role" />
+            </field>
+        </field>
+    </record>
+
+    <!-- On the search view of the analytic items, not on the base one of
+         analytic: other models reuse it, e.g. the timesheet analysis report,
+         which has no full cost fields. -->
+    <record id="view_account_analytic_line_filter_full_cost" model="ir.ui.view">
+        <field name="name">account.analytic.line.search.full.cost</field>
+        <field name="model">account.analytic.line</field>
+        <field
+            name="inherit_id"
+            ref="account.view_account_analytic_line_filter_inherit_account"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator />
+                <filter
+                    name="full_cost_window"
+                    string="Inside Full Cost Window"
+                    domain="[('is_in_full_cost_window', '=', True)]"
+                />
+                <filter
+                    name="group_by_full_cost_role"
+                    string="Full Cost Role"
+                    context="{'group_by': 'full_cost_role'}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_analytic_line_pivot_full_cost" model="ir.ui.view">
+        <field name="name">account.analytic.line.pivot.full.cost</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_line_pivot" />
+        <field name="arch" type="xml">
+            <field name="amount" position="after">
+                <field name="full_cost_amount" type="measure" />
+            </field>
+        </field>
+    </record>
+</odoo>

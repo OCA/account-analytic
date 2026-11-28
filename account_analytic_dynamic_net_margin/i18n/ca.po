@@ -1,0 +1,645 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * account_analytic_dynamic_net_margin
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-27 20:53+0000\n"
+"PO-Revision-Date: 2026-05-09 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Catalan\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: account_analytic_dynamic_net_margin
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.res_config_settings_view_form_analytic_full_cost
+msgid ""
+"<span>At the beginning of the fiscal year there are few imputations yet, so "
+"the multipliers can be unreliable and change a lot from one recomputation to"
+" the next.</span>"
+msgstr ""
+"<span>A l'inici de l'exercici fiscal encara hi ha poques imputacions, de "
+"manera que els multiplicadors poden ser poc fiables i variar molt d'un "
+"recàlcul a l'altre.</span>"
+
+#. module: account_analytic_dynamic_net_margin
+#. odoo-python
+#: code:addons/account_analytic_dynamic_net_margin/models/account_analytic_plan.py:0
+msgid ""
+"A productive analytic plan cannot be placed under a reproductive analytic plan.\n"
+"\n"
+"Plan: %(plan)s\n"
+"Parent: %(parent)s"
+msgstr ""
+"Un pla analític productiu no es pot situar sota un pla analític reproductiu.\n"
+"\n"
+"Pla: %(plan)s\n"
+"Pare: %(parent)s"
+
+#. module: account_analytic_dynamic_net_margin
+#. odoo-python
+#: code:addons/account_analytic_dynamic_net_margin/models/account_analytic_plan.py:0
+msgid ""
+"A reproductive analytic plan cannot have productive child plans.\n"
+"\n"
+"Plan: %(plan)s\n"
+"Productive children: %(children)s"
+msgstr ""
+"Un pla analític reproductiu no pot tenir plans fills productius.\n"
+"\n"
+"Pla: %(plan)s\n"
+"Fills productius: %(children)s"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__account_id
+msgid "Account"
+msgstr "Compte"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_administration
+msgid "Administration"
+msgstr "Administració"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__full_cost_delta
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_report_tree
+msgid "Allocated Support Cost"
+msgstr "Cost d'estructura imputat"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_account_analytic_line__full_cost_amount
+msgid ""
+"Amount after spreading the cost of the reproductive plans: zero for "
+"reproductive lines, the amount times the analytic plan full cost multiplier "
+"for the expenses (or the revenue, depending on the weight basis of the "
+"company) of productive plans."
+msgstr ""
+"Import després de repartir el cost dels plans reproductius: zero per a les "
+"línies reproductives, i l'import pel multiplicador de cost complet del pla "
+"analític per a les despeses (o els ingressos, segons la base de pes de la "
+"companyia) dels plans productius."
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_analysis_wizard__analysis_date
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__analysis_date
+msgid "Analysis Date"
+msgstr "Data d'anàlisi"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model,name:account_analytic_dynamic_net_margin.model_account_analytic_account
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_report_search
+msgid "Analytic Account"
+msgstr "Compte analític"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.actions.server,name:account_analytic_dynamic_net_margin.ir_cron_analytic_full_cost_daily_lines_ir_actions_server
+msgid "Analytic Full Cost: Daily Recompute"
+msgstr "Cost complet analític: recàlcul diari"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model,name:account_analytic_dynamic_net_margin.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "Línia analítica"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model,name:account_analytic_dynamic_net_margin.model_account_analytic_plan
+msgid "Analytic Plans"
+msgstr "Plans analítics"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_res_company__full_cost_plan_id
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_res_config_settings__full_cost_plan_id
+msgid ""
+"Analytic dimension (root analytic plan) whose plans are analysed: the cost "
+"of its reproductive plans is spread over its productive ones. The analytic "
+"accounts of the other dimensions are ignored. When empty, the project plan "
+"is used."
+msgstr ""
+"Dimensió analítica (pla analític arrel) els plans de la qual s'analitzen: el"
+" cost dels seus plans reproductius es reparteix entre els productius. Els "
+"comptes analítics de les altres dimensions s'ignoren. Si és buit, s'utilitza"
+" el pla de projectes."
+
+#. module: account_analytic_dynamic_net_margin
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_analysis_wizard
+msgid "Analyze"
+msgstr "Analitza"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__res_company__full_cost_period__annual
+msgid "Annual window"
+msgstr "Finestra anual"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_bi_line
+msgid "BI Line"
+msgstr "Línia BI"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_bi_projects
+msgid "BI Projects"
+msgstr "Projectes BI"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_bi_sales
+msgid "BI Sales"
+msgstr "Vendes BI"
+
+#. module: account_analytic_dynamic_net_margin
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_analysis_wizard
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_recompute_wizard
+msgid "Cancel"
+msgstr "Cancel·la"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model,name:account_analytic_dynamic_net_margin.model_res_company
+msgid "Companies"
+msgstr "Companyies"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_analysis_wizard__company_id
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_recompute_wizard__company_id
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__company_id
+msgid "Company"
+msgstr "Companyia"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model,name:account_analytic_dynamic_net_margin.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paràmetres de configuració"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_analysis_wizard__create_uid
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_recompute_wizard__create_uid
+msgid "Created by"
+msgstr "Creat per"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_analysis_wizard__create_date
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_recompute_wizard__create_date
+msgid "Created on"
+msgstr "Creat el"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__res_company__full_cost_period__fiscal_year
+msgid "Current fiscal year"
+msgstr "Exercici fiscal en curs"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_ga_overhead
+msgid "DEMO - Administration"
+msgstr "DEMO - Administració"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_custom_project_delta
+msgid "DEMO - BI Projects"
+msgstr "DEMO - Projectes BI"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_support_evolution_gamma
+msgid "DEMO - BI Projects - Additional Services"
+msgstr "DEMO - Projectes BI - Serveis addicionals"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_support_client_beta
+msgid "DEMO - BI Sales"
+msgstr "DEMO - Vendes BI"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_internal_governance_tag
+msgid "DEMO - Internal Governance Tag"
+msgstr "DEMO - Etiqueta de govern intern"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_pkg_b_project_alpha
+msgid "DEMO - Odoo Developments"
+msgstr "DEMO - Desenvolupaments Odoo"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_pkg_a_project_gamma
+msgid "DEMO - Odoo Implementations"
+msgstr "DEMO - Implantacions Odoo"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_software_delivery_direct
+msgid "DEMO - Odoo Line"
+msgstr "DEMO - Línia Odoo"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_client_projects_direct
+msgid "DEMO - Odoo Projects"
+msgstr "DEMO - Projectes Odoo"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_internal_platform
+msgid "DEMO - Odoo R&D"
+msgstr "DEMO - R+D Odoo"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_delivery_mgmt_overhead
+msgid "DEMO - Shared Structure"
+msgstr "DEMO - Estructura compartida"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_training_tag
+msgid "DEMO - Training Tag"
+msgstr "DEMO - Etiqueta de formació"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.account,name:account_analytic_dynamic_net_margin.aa_client_projects_overhead
+msgid "DEMO - Utilities"
+msgstr "DEMO - Subministraments"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__date
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_report_search
+msgid "Date"
+msgstr "Data"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_res_company__full_cost_weight_basis
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_res_config_settings__full_cost_weight_basis
+msgid ""
+"Defines the analytic lines that weight the productive plans and carry the cost of the reproductive ones.\n"
+"\n"
+"- Expenses: the reproductive cost is spread proportionally to the expenses of the productive plans and added to them.\n"
+"- Revenue: the reproductive cost is spread proportionally to the revenue of the productive plans and deducted from it."
+msgstr ""
+"Defineix les línies analítiques que ponderen els plans productius i que reben el cost dels reproductius.\n"
+"\n"
+"- Despeses: el cost reproductiu es reparteix en proporció a les despeses dels plans productius i s'hi suma.\n"
+"- Ingressos: el cost reproductiu es reparteix en proporció als ingressos dels plans productius i se'n descompta."
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_res_company__full_cost_period
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_res_config_settings__full_cost_period
+msgid ""
+"Defines the period used to compute the full cost multiplier for each analytic plan.\n"
+"\n"
+"- Monthly window: uses imputations from the same day of the previous month up to the reference date.\n"
+"- Annual window: uses imputations from the same day of the previous year up to the reference date.\n"
+"- Two-year window: uses imputations from the same day two years before the reference date.\n"
+"- Three-year window: uses imputations from the same day three years before the reference date.\n"
+"- Rolling window (last N days): uses only imputations in the last N days, where N is defined in the 'Full Cost Window (Days)' field.\n"
+"- Current fiscal year: uses imputations from the first day of the fiscal year of the reference date up to the reference date, so that the full cost of the lines of the year adds up to their amount."
+msgstr ""
+"Defineix el període que s'utilitza per calcular el multiplicador de cost complet de cada pla analític.\n"
+"\n"
+"- Finestra mensual: utilitza les imputacions des del mateix dia del mes anterior fins a la data de referència.\n"
+"- Finestra anual: utilitza les imputacions des del mateix dia de l'any anterior fins a la data de referència.\n"
+"- Finestra de dos anys: utilitza les imputacions des del mateix dia de dos anys abans de la data de referència.\n"
+"- Finestra de tres anys: utilitza les imputacions des del mateix dia de tres anys abans de la data de referència.\n"
+"- Finestra mòbil (últims N dies): només utilitza les imputacions dels últims N dies, on N es defineix al camp 'Finestra de cost complet (dies)'.\n"
+"- Exercici fiscal en curs: utilitza les imputacions des del primer dia de l'exercici fiscal de la data de referència fins a la data de referència, de manera que el cost complet de les línies de l'any sumi el seu import."
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__amount
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_report_tree
+msgid "Direct Margin"
+msgstr "Marge directe"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_analysis_wizard__display_name
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_recompute_wizard__display_name
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__display_name
+msgid "Display Name"
+msgstr "Nom a mostrar"
+
+#. module: account_analytic_dynamic_net_margin
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.res_config_settings_view_form_analytic_full_cost
+msgid "Dynamic Net Margin"
+msgstr "Marge net dinàmic"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__res_company__full_cost_weight_basis__expenses
+msgid "Expenses"
+msgstr "Despeses"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_full_cost_demo_portfolio
+msgid "Full Cost Demo Portfolio"
+msgstr "Cartera demo de cost complet"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_res_company__full_cost_plan_id
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_res_config_settings__full_cost_plan_id
+msgid "Full Cost Dimension"
+msgstr "Dimensió de cost complet"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__full_cost_multiplier
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_line__full_cost_multiplier_snapshot
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_plan__full_cost_multiplier
+msgid "Full Cost Multiplier"
+msgstr "Multiplicador de cost complet"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_res_company__full_cost_period
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_res_config_settings__full_cost_period
+msgid "Full Cost Period"
+msgstr "Període de cost complet"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__full_cost_role
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_line__full_cost_role
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_plan__full_cost_role
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_report_search
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_line_filter_full_cost
+msgid "Full Cost Role"
+msgstr "Rol de cost complet"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_res_company__full_cost_weight_basis
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_res_config_settings__full_cost_weight_basis
+msgid "Full Cost Weight Basis"
+msgstr "Base de pes de cost complet"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_res_company__full_cost_window_days
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_res_config_settings__full_cost_window_days
+msgid "Full Cost Window (Days)"
+msgstr "Finestra de cost complet (dies)"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.actions.act_window,name:account_analytic_dynamic_net_margin.action_account_analytic_full_cost_analysis_wizard
+#: model:ir.actions.act_window,name:account_analytic_dynamic_net_margin.action_account_analytic_full_cost_report
+#: model:ir.model,name:account_analytic_dynamic_net_margin.model_account_analytic_full_cost_report
+#: model:ir.ui.menu,name:account_analytic_dynamic_net_margin.menu_account_analytic_full_cost_report
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_analysis_wizard
+msgid "Historical Net Margin Analysis"
+msgstr "Anàlisi històrica del marge net"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_analysis_wizard__id
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_recompute_wizard__id
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_recompute_wizard__recompute_lines
+msgid ""
+"If enabled, the analytic lines of the selected company inside the current "
+"full cost window are recomputed so that their 'Net Margin Amount' is updated"
+" according to the new full cost multipliers."
+msgstr ""
+"Si s'activa, es recalculen les línies analítiques de l'empresa seleccionada "
+"dins de la finestra de cost complet actual perquè el seu 'Import de marge "
+"net' s'actualitzi segons els nous multiplicadors."
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_line__is_in_full_cost_window
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_line_filter_full_cost
+msgid "Inside Full Cost Window"
+msgstr "Dins de la finestra de cost complet"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_internal_governance_tag
+msgid "Internal Governance Tag"
+msgstr "Etiqueta de govern intern"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_analysis_wizard__write_uid
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_recompute_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última actualització per"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_analysis_wizard__write_date
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_recompute_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última actualització el"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__line_id
+msgid "Line"
+msgstr "Línia"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_non_explored_dimension
+msgid "Management Tags"
+msgstr "Etiquetes de gestió"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__res_company__full_cost_period__monthly
+msgid "Monthly window"
+msgstr "Finestra mensual"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_account_analytic_plan__full_cost_multiplier
+msgid ""
+"Multiplier applied to the expenses (or the revenue, depending on the weight "
+"basis of the company) of the plan, computed for the current company by the "
+"last full cost recomputation."
+msgstr ""
+"Multiplicador aplicat a les despeses (o als ingressos, segons la base de pes"
+" de l'empresa) del pla, calculat per a l'empresa actual en l'últim recàlcul "
+"del cost complet."
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__full_cost_amount
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_report_tree
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_line_tree_full_cost
+msgid "Net Margin"
+msgstr "Marge net"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_line__full_cost_amount
+msgid "Net Margin Amount"
+msgstr "Import de marge net"
+
+#. module: account_analytic_dynamic_net_margin
+#. odoo-python
+#: code:addons/account_analytic_dynamic_net_margin/wizard/account_analytic_full_cost_analysis_wizard.py:0
+msgid "Net Margin Analysis at %(date)s"
+msgstr "Anàlisi del marge net a %(date)s"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__full_cost_delta
+msgid ""
+"Net margin minus direct margin: the support cost allocated to the productive"
+" plans (negative), or moved out of the reproductive ones (positive). It adds"
+" up to zero."
+msgstr ""
+"Marge net menys marge directe: el cost d'estructura imputat als plans "
+"productius (negatiu) o tret dels reproductius (positiu). La suma total és "
+"zero."
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__account_analytic_full_cost_report__full_cost_role__not_analyzed
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__account_analytic_line__full_cost_role__not_analyzed
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__account_analytic_plan__full_cost_role__not_analyzed
+msgid "Not Analyzed"
+msgstr "No analitzat"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_res_company__full_cost_window_days
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_res_config_settings__full_cost_window_days
+msgid ""
+"Number of days to look back when computing the full cost multiplier, only used when the method is set to 'Rolling window'.\n"
+"\n"
+"For example, with 90 days the system will calculate the multiplier based on imputations in the last 90 days before the reference date."
+msgstr ""
+"Nombre de dies enrere que es tenen en compte en calcular el multiplicador de cost complet, només usat quan el mètode és 'Finestra mòbil'.\n"
+"\n"
+"Per exemple, amb 90 dies el sistema calcularà el multiplicador segons les imputacions dels últims 90 dies abans de la data de referència."
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_odoo_developments
+msgid "Odoo Developments"
+msgstr "Desenvolupaments Odoo"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_odoo_implementations
+msgid "Odoo Implementations"
+msgstr "Implantacions Odoo"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_odoo_line
+msgid "Odoo Line"
+msgstr "Línia Odoo"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_odoo_projects
+msgid "Odoo Projects"
+msgstr "Projectes Odoo"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_odoo_rd
+msgid "Odoo R&D"
+msgstr "R+D Odoo"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model,name:account_analytic_dynamic_net_margin.model_account_analytic_full_cost_analysis_wizard
+msgid "Open Historical Net Margin Analysis"
+msgstr "Obre l'anàlisi històrica del marge net"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__account_analytic_full_cost_report__full_cost_role__productive
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__account_analytic_line__full_cost_role__productive
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__account_analytic_plan__full_cost_role__productive
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_report_search
+msgid "Productive"
+msgstr "Productiu"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,help:account_analytic_dynamic_net_margin.field_account_analytic_plan__full_cost_role
+msgid ""
+"Productive plans correspond to value-generating activity.\n"
+"Reproductive plans correspond to indirect costs to be spread over productive activity.\n"
+"Not analyzed plans and their descendants are excluded from full cost calculations."
+msgstr ""
+"Els plans productius corresponen a l'activitat que genera valor.\n"
+"Els plans reproductius corresponen als costos indirectes que es reparteixen entre l'activitat productiva.\n"
+"Els plans no analitzats i els seus descendents queden fora dels càlculs de cost complet."
+
+#. module: account_analytic_dynamic_net_margin
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.res_config_settings_view_form_analytic_full_cost
+msgid "Project plan"
+msgstr "Pla de projectes"
+
+#. module: account_analytic_dynamic_net_margin
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_recompute_wizard
+msgid "Recompute"
+msgstr "Recalcula"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.actions.act_window,name:account_analytic_dynamic_net_margin.action_account_analytic_full_cost_recompute_wizard
+#: model:ir.ui.menu,name:account_analytic_dynamic_net_margin.menu_account_analytic_full_cost_recompute_wizard
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_recompute_wizard
+msgid "Recompute Analytic Full Cost"
+msgstr "Recalcula el cost complet analític"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model,name:account_analytic_dynamic_net_margin.model_account_analytic_full_cost_recompute_wizard
+msgid "Recompute Analytic Full Cost Multipliers and Amounts"
+msgstr "Recalcula els multiplicadors i imports de cost complet analític"
+
+#. module: account_analytic_dynamic_net_margin
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.res_config_settings_view_form_analytic_full_cost
+msgid "Recompute Full Cost"
+msgstr "Recalcula el cost complet"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_recompute_wizard__recompute_lines
+msgid "Recompute analytic lines"
+msgstr "Recalcula les línies analítiques"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__account_analytic_full_cost_report__full_cost_role__reproductive
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__account_analytic_line__full_cost_role__reproductive
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__account_analytic_plan__full_cost_role__reproductive
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.view_account_analytic_full_cost_report_search
+msgid "Reproductive"
+msgstr "Reproductiu"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__res_company__full_cost_weight_basis__revenue
+msgid "Revenue"
+msgstr "Ingressos"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__res_company__full_cost_period__rolling
+msgid "Rolling window (last N days)"
+msgstr "Finestra mòbil (últims N dies)"
+
+#. module: account_analytic_dynamic_net_margin
+#: model_terms:ir.ui.view,arch_db:account_analytic_dynamic_net_margin.res_config_settings_view_form_analytic_full_cost
+msgid ""
+"Spread the cost of the reproductive analytic plans over the productive ones "
+"(full cost)"
+msgstr ""
+"Reparteix el cost dels plans analítics reproductius entre els productius "
+"(cost complet)"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_structure
+msgid "Structure"
+msgstr "Estructura"
+
+#. module: account_analytic_dynamic_net_margin
+#. odoo-python
+#: code:addons/account_analytic_dynamic_net_margin/models/res_company.py:0
+msgid "The full cost window must be of at least one day."
+msgstr "La finestra de cost complet ha de ser d'un dia com a mínim."
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__res_company__full_cost_period__three_years
+msgid "Three-year window"
+msgstr "Finestra de tres anys"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_training_tag
+msgid "Training Tag"
+msgstr "Etiqueta de formació"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields.selection,name:account_analytic_dynamic_net_margin.selection__res_company__full_cost_period__two_years
+msgid "Two-year window"
+msgstr "Finestra de dos anys"
+
+#. module: account_analytic_dynamic_net_margin
+#. odoo-python
+#: code:addons/account_analytic_dynamic_net_margin/models/account_analytic_line.py:0
+msgid "Unsupported operator %s"
+msgstr "Operador %s no admès"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:account.analytic.plan,name:account_analytic_dynamic_net_margin.plan_utilities
+msgid "Utilities"
+msgstr "Subministraments"
+
+#. module: account_analytic_dynamic_net_margin
+#: model:ir.model.fields,field_description:account_analytic_dynamic_net_margin.field_account_analytic_full_cost_report__window_start
+msgid "Window Start"
+msgstr "Inici de la finestra"
