@@ -1,0 +1,299 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_analytic_plan_level_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-28 10:38+0000\n"
+"PO-Revision-Date: 2026-10-27 22:17+0000\n"
+"Last-Translator: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields.selection,name:account_analytic_plan_level_dashboard.selection__res_company__analytic_report_personnel_cost__accounting
+msgid "Accounting"
+msgstr "Contabilidad"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields.selection,name:account_analytic_plan_level_dashboard.selection__res_company__analytic_report_personnel_cost__all
+msgid "All analytic lines"
+msgstr "Todos los apuntes analíticos"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Amount"
+msgstr "Importe"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields,help:account_analytic_plan_level_dashboard.field_account_analytic_line__amount_expense
+msgid ""
+"Amount of the line when it is negative (kept negative, so that revenue plus "
+"expenses is the amount)."
+msgstr ""
+"Importe de la línea cuando es negativo (se mantiene negativo, de modo que "
+"ingresos más gastos es el importe)."
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields,help:account_analytic_plan_level_dashboard.field_account_analytic_line__amount_revenue
+msgid "Amount of the line when it is positive."
+msgstr "Importe de la línea cuando es positivo."
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model,name:account_analytic_plan_level_dashboard.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "Línea analítica"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Analytic account"
+msgstr "Cuenta analítica"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:spreadsheet.dashboard,name:account_analytic_plan_level_dashboard.dashboard_analytic
+msgid "Analytics"
+msgstr "Analítica"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model,name:account_analytic_plan_level_dashboard.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model,name:account_analytic_plan_level_dashboard.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: account_analytic_plan_level_dashboard
+#: model_terms:ir.ui.view,arch_db:account_analytic_plan_level_dashboard.res_config_settings_view_form_analytic_report
+msgid ""
+"Count the personnel cost once in Monthly Analytics and the analytic and "
+"budget dashboards, when it reaches the analytic accounting through both the "
+"payroll and the timesheets. The analytic items and the other reports count "
+"every line."
+msgstr ""
+"Cuenta el coste de personal una sola vez en Monthly Analytics y en los "
+"tableros analítico y de presupuestos, cuando llega a la contabilidad "
+"analítica tanto por la nómina como por los partes de horas. Los apuntes "
+"analíticos y el resto de informes cuentan todos los apuntes."
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+#: model:ir.model.fields,field_description:account_analytic_plan_level_dashboard.field_account_analytic_line__amount_expense
+msgid "Expenses"
+msgstr "Gastos"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields,field_description:account_analytic_plan_level_dashboard.field_account_analytic_line__analytic_report_included
+msgid "Included in Analytic Reports"
+msgstr "Incluido en los informes analíticos"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "KPI - Expenses"
+msgstr "KPI - Gastos"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "KPI - Margin"
+msgstr "KPI - Margen"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "KPI - Result"
+msgstr "KPI - Resultado"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "KPI - Revenue"
+msgstr "KPI - Ingresos"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Line"
+msgstr "Línea"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Margin"
+msgstr "Margen"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Month"
+msgstr "Mes"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.actions.act_window,name:account_analytic_plan_level_dashboard.action_analytic_monthly_report
+#: model:ir.ui.menu,name:account_analytic_plan_level_dashboard.menu_analytic_monthly_report
+msgid "Monthly Analytics"
+msgstr "Analítica mensual"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Monthly result by line"
+msgstr "Resultado mensual por línea"
+
+#. module: account_analytic_plan_level_dashboard
+#: model_terms:ir.actions.act_window,help:account_analytic_plan_level_dashboard.action_analytic_monthly_report
+msgid "No analytic items yet"
+msgstr "Todavía no hay apuntes analíticos"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields,field_description:account_analytic_plan_level_dashboard.field_res_company__analytic_report_personnel_account_ids
+#: model:ir.model.fields,field_description:account_analytic_plan_level_dashboard.field_res_config_settings__analytic_report_personnel_account_ids
+msgid "Payroll Accounts to Ignore"
+msgstr "Cuentas de nómina a ignorar"
+
+#. module: account_analytic_plan_level_dashboard
+#: model_terms:ir.ui.view,arch_db:account_analytic_plan_level_dashboard.res_config_settings_view_form_analytic_report
+msgid "Payroll accounts to ignore"
+msgstr "Cuentas de nómina a ignorar"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Period"
+msgstr "Periodo"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields,field_description:account_analytic_plan_level_dashboard.field_res_company__analytic_report_personnel_cost
+#: model:ir.model.fields,field_description:account_analytic_plan_level_dashboard.field_res_config_settings__analytic_report_personnel_cost
+msgid "Personnel Cost Source in Plan Level Reports"
+msgstr "Origen del coste de personal en los informes por niveles de plan"
+
+#. module: account_analytic_plan_level_dashboard
+#: model_terms:ir.ui.view,arch_db:account_analytic_plan_level_dashboard.res_config_settings_view_form_analytic_report
+msgid "Personnel Cost in Plan Level Reports"
+msgstr "Coste de personal en los informes por niveles de plan"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Result"
+msgstr "Resultado"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Result by line"
+msgstr "Resultado por línea"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+#: model:ir.model.fields,field_description:account_analytic_plan_level_dashboard.field_account_analytic_line__amount_revenue
+msgid "Revenue"
+msgstr "Ingresos"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Revenue and expenses by month"
+msgstr "Ingresos y gastos por mes"
+
+#. module: account_analytic_plan_level_dashboard
+#: model_terms:ir.actions.act_window,help:account_analytic_plan_level_dashboard.action_analytic_monthly_report
+msgid ""
+"Revenue and expenses of every analytic plan and account, month by month, "
+"with the totals of each level of the plan hierarchy."
+msgstr ""
+"Ingresos y gastos de cada plan y cuenta analítica, mes a mes, con los "
+"totales de cada nivel de la jerarquía de planes."
+
+#. module: account_analytic_plan_level_dashboard
+#: model_terms:ir.ui.view,arch_db:account_analytic_plan_level_dashboard.res_config_settings_view_form_analytic_report
+msgid "Source"
+msgstr "Origen"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields,help:account_analytic_plan_level_dashboard.field_res_company__analytic_report_personnel_account_ids
+#: model:ir.model.fields,help:account_analytic_plan_level_dashboard.field_res_config_settings__analytic_report_personnel_account_ids
+msgid ""
+"The analytic lines of these financial accounts (payroll entries) are left "
+"out of the plan level reports, as the timesheets already carry the personnel"
+" cost. Only the plan level reports are affected: Monthly Analytics, the "
+"Analytics dashboard and, with account_budget_oca_plan_level_dashboard, "
+"Budget vs Actual. The analytic items and the other reports count every "
+"analytic line."
+msgstr ""
+"Los apuntes analíticos de estas cuentas contables (asientos de nómina) "
+"quedan fuera de los informes por niveles de plan, porque los partes de horas"
+" ya aportan el coste de personal. Solo afecta a los informes por niveles de "
+"plan: Monthly Analytics, el tablero Analytics y, con "
+"account_budget_oca_plan_level_dashboard, Budget vs Actual. Los apuntes "
+"analíticos y el resto de informes cuentan todos los apuntes analíticos."
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields.selection,name:account_analytic_plan_level_dashboard.selection__res_company__analytic_report_personnel_cost__timesheets
+msgid "Timesheets"
+msgstr "Partes de horas"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Top expenses"
+msgstr "Cuentas con más gastos"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Top revenue"
+msgstr "Cuentas con más ingresos"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-javascript
+#: code:addons/account_analytic_plan_level_dashboard/data/files/analytic_dashboard.json:0
+msgid "Total"
+msgstr "Total"
+
+#. module: account_analytic_plan_level_dashboard
+#. odoo-python
+#: code:addons/account_analytic_plan_level_dashboard/models/account_analytic_line.py:0
+msgid "Unsupported operator %s"
+msgstr "Operador %s no soportado"
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields,help:account_analytic_plan_level_dashboard.field_res_company__analytic_report_personnel_cost
+#: model:ir.model.fields,help:account_analytic_plan_level_dashboard.field_res_config_settings__analytic_report_personnel_cost
+msgid ""
+"When the personnel cost reaches the analytic accounting both through the payroll entries and the valued timesheets, the plan level reports must count only one of them.\n"
+"\n"
+"- Accounting: the payroll entries carry the personnel cost; analytic lines without financial account, such as the timesheets, are ignored.\n"
+"- Timesheets: the timesheets carry the personnel cost; the analytic lines of the payroll accounts to ignore are left out.\n"
+"- All analytic lines: nothing is ignored.\n"
+"\n"
+"Only the plan level reports are affected: Monthly Analytics, the Analytics dashboard and, with account_budget_oca_plan_level_dashboard, Budget vs Actual. The analytic items and the other reports count every analytic line."
+msgstr ""
+"Cuando el coste de personal llega a la contabilidad analítica tanto por los asientos de nómina como por los partes de horas valorados, los informes por niveles de plan deben contar solo uno.\n"
+"\n"
+"- Contabilidad: la nómina aporta el coste de personal; se ignoran los apuntes analíticos sin cuenta contable, como los partes de horas.\n"
+"- Partes de horas: los partes de horas aportan el coste de personal; quedan fuera los apuntes analíticos de las cuentas de nómina a ignorar.\n"
+"- Todos los apuntes analíticos: no se ignora nada.\n"
+"\n"
+"Solo afecta a los informes por niveles de plan: Monthly Analytics, el tablero Analytics y, con account_budget_oca_plan_level_dashboard, Budget vs Actual. Los apuntes analíticos y el resto de informes cuentan todos los apuntes analíticos."
+
+#. module: account_analytic_plan_level_dashboard
+#: model:ir.model.fields,help:account_analytic_plan_level_dashboard.field_account_analytic_line__analytic_report_included
+msgid ""
+"Whether the line counts in the analytic reports, according to the personnel "
+"cost source of its company."
+msgstr ""
+"Si el apunte cuenta en los informes analíticos, según el origen del coste de"
+" personal de su compañía."

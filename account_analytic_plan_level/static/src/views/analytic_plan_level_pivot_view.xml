@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t
+        t-name="account_analytic_plan_level.PivotRendererContent"
+        t-inherit="web.PivotRenderer"
+        t-inherit-mode="primary"
+    >
+        <xpath expr="//tr[@t-foreach='table.rows']" position="attributes">
+            <attribute
+                name="t-att-class"
+            >row.analyticPlanLevel and 'o_analytic_plan_level_' + row.analyticPlanLevel</attribute>
+        </xpath>
+    </t>
+
+    <!-- TODO: remove this wrapper, and use PivotRendererContent as the template
+         of the renderer again, when migrating to 19.0 (its web.PivotRenderer
+         already renders a single element) or if Odoo fixes it in 18.0 (see the
+         ROADMAP). A search panel lays out its sibling elements side by side
+         and expects a single renderer next to it, but the 18.0 pivot renders
+         its buttons and its table as two siblings: the buttons take a column of
+         their own left of the table. -->
+    <t t-name="account_analytic_plan_level.PivotRenderer">
+        <div class="o_renderer">
+            <t t-call="account_analytic_plan_level.PivotRendererContent" />
+        </div>
+    </t>
+</templates>
