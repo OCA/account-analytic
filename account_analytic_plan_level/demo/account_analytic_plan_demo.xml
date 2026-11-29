@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- A project plan hierarchy of uneven depth: Training holds its accounts
+         at level 2, Public Sector reaches level 4. -->
+    <record id="plan_services" model="account.analytic.plan">
+        <field name="name">Services</field>
+        <field name="parent_id" ref="analytic.analytic_plan_projects" />
+    </record>
+    <record id="plan_consulting" model="account.analytic.plan">
+        <field name="name">Consulting</field>
+        <field name="parent_id" ref="account_analytic_plan_level.plan_services" />
+    </record>
+    <record id="plan_implementations" model="account.analytic.plan">
+        <field name="name">Implementations</field>
+        <field name="parent_id" ref="account_analytic_plan_level.plan_consulting" />
+    </record>
+    <record id="plan_public_sector" model="account.analytic.plan">
+        <field name="name">Public Sector</field>
+        <field
+            name="parent_id"
+            ref="account_analytic_plan_level.plan_implementations"
+        />
+    </record>
+    <record id="plan_developments" model="account.analytic.plan">
+        <field name="name">Developments</field>
+        <field name="parent_id" ref="account_analytic_plan_level.plan_consulting" />
+    </record>
+    <record id="plan_training" model="account.analytic.plan">
+        <field name="name">Training</field>
+        <field name="parent_id" ref="account_analytic_plan_level.plan_services" />
+    </record>
+    <record id="plan_rd" model="account.analytic.plan">
+        <field name="name">Research and Development</field>
+        <field name="parent_id" ref="account_analytic_plan_level.plan_services" />
+    </record>
+    <record id="plan_products" model="account.analytic.plan">
+        <field name="name">Products</field>
+        <field name="parent_id" ref="analytic.analytic_plan_projects" />
+    </record>
+    <record id="plan_licenses" model="account.analytic.plan">
+        <field name="name">Licenses</field>
+        <field name="parent_id" ref="account_analytic_plan_level.plan_products" />
+    </record>
+    <record id="plan_hardware" model="account.analytic.plan">
+        <field name="name">Hardware</field>
+        <field name="parent_id" ref="account_analytic_plan_level.plan_products" />
+    </record>
+    <record id="plan_structure" model="account.analytic.plan">
+        <field name="name">Structure</field>
+        <field name="parent_id" ref="analytic.analytic_plan_projects" />
+    </record>
+    <record id="plan_administration" model="account.analytic.plan">
+        <field name="name">Administration</field>
+        <field name="parent_id" ref="account_analytic_plan_level.plan_structure" />
+    </record>
+    <record id="plan_facilities" model="account.analytic.plan">
+        <field name="name">Facilities</field>
+        <field name="parent_id" ref="account_analytic_plan_level.plan_structure" />
+    </record>
+</odoo>

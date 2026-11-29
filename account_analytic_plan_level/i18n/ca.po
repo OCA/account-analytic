@@ -1,0 +1,225 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_analytic_plan_level
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-28 10:38+0000\n"
+"PO-Revision-Date: 2026-10-27 20:53+0000\n"
+"Last-Translator: \n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_administration
+msgid "Administration"
+msgstr "Administració"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_admin
+msgid "Administration and Finance"
+msgstr "Administració i finances"
+
+#. module: account_analytic_plan_level
+#: model:ir.model,name:account_analytic_plan_level.model_account_analytic_account
+msgid "Analytic Account"
+msgstr "Compte analític"
+
+#. module: account_analytic_plan_level
+#: model:ir.model,name:account_analytic_plan_level.model_account_analytic_line
+msgid "Analytic Line"
+msgstr "Línia analítica"
+
+#. module: account_analytic_plan_level
+#: model:ir.model.fields,field_description:account_analytic_plan_level.field_account_analytic_line__analytic_plan_id
+#: model_terms:ir.ui.view,arch_db:account_analytic_plan_level.view_account_analytic_line_filter_plan_level
+msgid "Analytic Plan"
+msgstr "Pla analític"
+
+#. module: account_analytic_plan_level
+#: model:ir.model.fields,field_description:account_analytic_plan_level.field_account_analytic_line__analytic_plan_level_1_id
+#: model_terms:ir.ui.view,arch_db:account_analytic_plan_level.view_account_analytic_line_filter_plan_level
+msgid "Analytic Plan (Level 1)"
+msgstr "Pla analític (nivell 1)"
+
+#. module: account_analytic_plan_level
+#: model:ir.model.fields,field_description:account_analytic_plan_level.field_account_analytic_line__analytic_plan_level_2_id
+#: model_terms:ir.ui.view,arch_db:account_analytic_plan_level.view_account_analytic_line_filter_plan_level
+msgid "Analytic Plan (Level 2)"
+msgstr "Pla analític (nivell 2)"
+
+#. module: account_analytic_plan_level
+#: model:ir.model.fields,field_description:account_analytic_plan_level.field_account_analytic_line__analytic_plan_level_3_id
+#: model_terms:ir.ui.view,arch_db:account_analytic_plan_level.view_account_analytic_line_filter_plan_level
+msgid "Analytic Plan (Level 3)"
+msgstr "Pla analític (nivell 3)"
+
+#. module: account_analytic_plan_level
+#: model:ir.model.fields,field_description:account_analytic_plan_level.field_account_analytic_line__analytic_plan_level_4_id
+#: model_terms:ir.ui.view,arch_db:account_analytic_plan_level.view_account_analytic_line_filter_plan_level
+msgid "Analytic Plan (Level 4)"
+msgstr "Pla analític (nivell 4)"
+
+#. module: account_analytic_plan_level
+#: model:ir.model.fields,field_description:account_analytic_plan_level.field_account_analytic_line__analytic_plan_level_0_id
+#: model_terms:ir.ui.view,arch_db:account_analytic_plan_level.view_account_analytic_line_filter_plan_level
+msgid "Analytic Plan (Root)"
+msgstr "Pla analític (arrel)"
+
+#. module: account_analytic_plan_level
+#: model:ir.model,name:account_analytic_plan_level.model_account_analytic_plan
+msgid "Analytic Plans"
+msgstr "Plans analítics"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_public_city_hall
+msgid "City Hall ERP"
+msgstr "ERP de l'Ajuntament"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_consulting
+msgid "Consulting"
+msgstr "Consultoria"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_impl_cooperative
+msgid "Cooperative ERP"
+msgstr "ERP de la cooperativa"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_dev_reports
+msgid "Custom Reports"
+msgstr "Informes a mida"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_developments
+msgid "Developments"
+msgstr "Desenvolupaments"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_dev_connector
+msgid "E-commerce Connector"
+msgstr "Connector de comerç electrònic"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_facilities
+msgid "Facilities"
+msgstr "Instal·lacions"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_hardware
+msgid "Hardware"
+msgstr "Maquinari"
+
+#. module: account_analytic_plan_level
+#: model:ir.model.fields,help:account_analytic_plan_level.field_account_analytic_plan__analytic_plan_level_included
+msgid ""
+"If disabled, the analytic lines of the accounts of this plan get no plan nor"
+" plan levels: they are left out of the analytic search panel and of the "
+"grouping by plan levels of the analytic items, and of the reports built on "
+"them (analytic and budget dashboards)."
+msgstr ""
+"Si es desactiva, les línies analítiques dels comptes d'aquest pla no tenen "
+"pla ni nivells de pla: queden fora del panell de cerca analític, de "
+"l'agrupació per nivells de pla dels apunts analítics i dels informes que en "
+"depenen (taulers analític i de pressupostos)."
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_implementations
+msgid "Implementations"
+msgstr "Implantacions"
+
+#. module: account_analytic_plan_level
+#: model:ir.model.fields,field_description:account_analytic_plan_level.field_account_analytic_plan__analytic_plan_level_included
+msgid "Include in Plan Levels"
+msgstr "Inclou als nivells de pla"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_rd_platform
+msgid "Internal Platform"
+msgstr "Plataforma interna"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_licenses
+msgid "Licenses"
+msgstr "Llicències"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_facilities
+msgid "Office and Utilities"
+msgstr "Oficina i subministraments"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_training_onsite
+msgid "On-site Workshops"
+msgstr "Tallers presencials"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_training_online
+msgid "Online Courses"
+msgstr "Cursos en línia"
+
+#. module: account_analytic_plan_level
+#: model:account.account,name:account_analytic_plan_level.account_demo_expenses
+msgid "Plan Levels Demo Expenses"
+msgstr "Despeses de demo dels nivells de pla"
+
+#. module: account_analytic_plan_level
+#: model:account.account,name:account_analytic_plan_level.account_demo_revenue
+msgid "Plan Levels Demo Revenue"
+msgstr "Ingressos de demo dels nivells de pla"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_hardware_pos
+msgid "Point of Sale Kits"
+msgstr "Kits de punt de venda"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_products
+msgid "Products"
+msgstr "Productes"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_public_sector
+msgid "Public Sector"
+msgstr "Sector públic"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_rd
+msgid "Research and Development"
+msgstr "Recerca i desenvolupament"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_impl_retail
+msgid "Retail Chain ERP"
+msgstr "ERP de la cadena de botigues"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_licenses_saas
+msgid "SaaS Subscriptions"
+msgstr "Subscripcions SaaS"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.account,name:account_analytic_plan_level.account_public_school
+msgid "School Network ERP"
+msgstr "ERP de la xarxa d'escoles"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_services
+msgid "Services"
+msgstr "Serveis"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_structure
+msgid "Structure"
+msgstr "Estructura"
+
+#. module: account_analytic_plan_level
+#: model:account.analytic.plan,name:account_analytic_plan_level.plan_training
+msgid "Training"
+msgstr "Formació"
