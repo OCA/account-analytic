@@ -11,7 +11,7 @@ from odoo import api, fields, models
 
 class StockMove(models.Model):
     _name = "stock.move"
-    _inherit = ["stock.move", "analytic.mixin"]  # noqa: RUF012
+    _inherit = ["stock.move", "analytic.mixin"]
 
     analytic_distribution = fields.Json(
         inverse="_inverse_analytic_distribution",
@@ -124,7 +124,7 @@ class StockMove(models.Model):
 
 class StockMoveLine(models.Model):
     _name = "stock.move.line"
-    _inherit = ["stock.move.line", "analytic.mixin"]  # noqa: RUF012
+    _inherit = ["stock.move.line", "analytic.mixin"]
 
     @api.model
     def _prepare_stock_move_vals(self):
