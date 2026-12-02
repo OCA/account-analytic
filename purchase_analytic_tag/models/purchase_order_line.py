@@ -14,6 +14,9 @@ class PurchaseOrderLine(models.Model):
 
     def _prepare_account_move_line(self, move=False):
         vals = super()._prepare_account_move_line(move=move)
-        if self.analytic_tag_ids:
+        if (
+            self.env["account.analytic.tag"].has_access("read")
+            and self.analytic_tag_ids
+        ):
             vals.update({"analytic_tag_ids": [Command.set(self.analytic_tag_ids.ids)]})
         return vals

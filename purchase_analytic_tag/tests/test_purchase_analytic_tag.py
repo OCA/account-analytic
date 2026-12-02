@@ -1,6 +1,6 @@
 # Copyright 2023 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
-from odoo.tests import Form, common
+from odoo.tests import Form, common, new_test_user
 
 from odoo.addons.base.tests.common import DISABLED_MAIL_CONTEXT
 
@@ -69,6 +69,19 @@ class TestPurchaseAnalyticTag(common.TransactionCase):
         tags = invoice.mapped("invoice_line_ids.analytic_tag_ids")
         self.assertNotIn(self.analytic_tag_1, tags)
         self.assertIn(self.analytic_tag_2, tags)
+
+    def test_purchase_user_without_analytic_access(self):
+        self.order.order_line.analytic_tag_ids = self.analytic_tag_1
+        user = new_test_user(
+            self.env,
+            login="purchase_user_no_analytic",
+            groups="purchase.group_purchase_user,account.group_account_invoice",
+        )
+        self.assertFalse(user.has_group("analytic.group_analytic_accounting"))
+        self.order = self.order.with_user(user)
+        invoice = self._action_confirm_create_invoice()
+        self.assertTrue(invoice.invoice_line_ids)
+        self.assertFalse(invoice.sudo().invoice_line_ids.analytic_tag_ids)
 
     def test_purchase_with_tags(self):
         self.order.order_line.analytic_distribution = {self.analytic_account_1.id: 100}
