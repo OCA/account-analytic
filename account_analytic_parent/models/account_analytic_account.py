@@ -42,47 +42,41 @@ class AccountAnalyticAccount(models.Model):
         """
         res = super()._compute_debit_credit_balance()
 
-        ResCurrency = self.env["res.currency"]
+        def convert(groups):
+            return sum(
+                currency._convert(
+                    from_amount=amount_sum,
+                    to_currency=self.env.company.currency_id,
+                    company=self.env.company,
+                    date=fields.Date.today(),
+                )
+                for currency, amount_sum in groups
+                if currency
+            )
+
         AccountAnalyticLine = self.env["account.analytic.line"]
-        user_currency_id = self.env.user.company_id.currency_id
+        # Same filters as the standard computation
+        domain = [("company_id", "in", [False] + self.env.companies.ids)]
+        if self.env.context.get("from_date", False):
+            domain.append(("date", ">=", self.env.context["from_date"]))
+        if self.env.context.get("to_date", False):
+            domain.append(("date", "<=", self.env.context["to_date"]))
 
         # Re-compute only accounts with children
         for account in self.filtered("child_ids"):
-            domain = [("account_id", "child_of", account.id)]
-
-            credit_groups = AccountAnalyticLine.read_group(
-                domain=domain + [("amount", ">=", 0.0)],
-                fields=["currency_id", "amount"],
-                groupby=["currency_id"],
-                lazy=False,
-            )
-            credit = sum(
-                map(
-                    lambda x: ResCurrency.browse(x["currency_id"][0])._convert(
-                        x["amount"],
-                        user_currency_id,
-                        self.env.user.company_id,
-                        fields.Date.today(),
-                    ),
-                    credit_groups,
+            account_domain = domain + [("auto_account_id", "child_of", account.id)]
+            credit = convert(
+                AccountAnalyticLine._read_group(
+                    domain=account_domain + [("amount", ">=", 0.0)],
+                    groupby=["currency_id"],
+                    aggregates=["amount:sum"],
                 )
             )
-
-            debit_groups = AccountAnalyticLine.read_group(
-                domain=domain + [("amount", "<", 0.0)],
-                fields=["currency_id", "amount"],
-                groupby=["currency_id"],
-                lazy=False,
-            )
-            debit = sum(
-                map(
-                    lambda x: ResCurrency.browse(x["currency_id"][0])._convert(
-                        x["amount"],
-                        user_currency_id,
-                        self.env.user.company_id,
-                        fields.Date.today(),
-                    ),
-                    debit_groups,
+            debit = convert(
+                AccountAnalyticLine._read_group(
+                    domain=account_domain + [("amount", "<", 0.0)],
+                    groupby=["currency_id"],
+                    aggregates=["amount:sum"],
                 )
             )
 
