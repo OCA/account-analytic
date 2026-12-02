@@ -138,6 +138,17 @@ class TestAccountAnalyticRecursion(TransactionCase):
         self.assertEqual(self.analytic_parent3.credit, 0)
         self.assertEqual(self.analytic_parent3.balance, -50)
 
+    def test_debit_credit_balance_date_filter(self):
+        line = self.create_analytic_line("Old line son", self.analytic_son, 1000)
+        line.date = "2000-01-01"
+        # debit/credit do not depend on the context: drop the cached values
+        self.env.invalidate_all()
+        account = self.analytic_parent1.with_context(from_date="2001-01-01")
+        self.assertEqual(account.credit, 150)
+        self.env.invalidate_all()
+        account = self.analytic_parent1.with_context(to_date="2000-12-31")
+        self.assertEqual(account.credit, 1000)
+
     def test_archive(self):
         self.analytic_parent1.toggle_active()
         self.assertEqual(self.analytic_son.active, False)
