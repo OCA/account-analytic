@@ -1,6 +1,6 @@
 # Copyright 2023 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
-from odoo.tests import Form, tagged
+from odoo.tests import Form, new_test_user, tagged
 from odoo.tests.common import users
 
 from .common import TestAccountAnalyticTagBase
@@ -35,6 +35,22 @@ class TestAccountAnalyticTag(TestAccountAnalyticTagBase):
         )
         cls.line_b = cls.invoice.invoice_line_ids.filtered(
             lambda x: x.product_id == cls.product_b
+        )
+
+    def test_invoice_without_analytic_tags(self):
+        user = new_test_user(
+            self.env,
+            login="test-accountuser",
+            groups="account.group_account_invoice",
+        )
+        new_invoice = self.invoice.with_user(user).copy({})
+        self.assertTrue(new_invoice)
+        # confirm invoice with analytic_tags
+        invoice = self.invoice.with_user(user)
+        invoice.action_post()
+        self.assertTrue(self.line_a.analytic_line_ids)
+        self.assertIn(
+            self.account_analytic_tag_a, self.line_a.analytic_line_ids.tag_ids
         )
 
     @users("test-analytic-tag-user")
