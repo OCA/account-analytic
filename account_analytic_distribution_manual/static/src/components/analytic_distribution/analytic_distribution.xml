@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t
+        t-name="account_analytic_distribution_manual.AnalyticDistribution"
+        t-inherit="analytic.AnalyticDistribution"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//BadgeTag" position="attributes">
+            <attribute name="onDelete">tag.onDelete</attribute>
+        </xpath>
+    </t>
+    <t
+        t-name="account_analytic_distribution_manual.AnalyticDistributionPopup"
+        t-inherit="analytic.AnalyticDistributionPopup"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//span[@t-if='!this.allPlans.length']" position="before">
+            <div class="pb-4 border-bottom">
+                <strong>Manual distribution</strong>
+                <AutoComplete
+                    id="'analytic_manual_distribution'"
+                    placeholder="'Search a Manual distribution...'"
+                    value="this.state_manual_distribution.label || ''"
+                    sources="this.sourcesAnalyticDistributionManual()"
+                    autoSelect="true"
+                    onChange.alike="({inputValue}) => this.onChangeAutoCompleteDistributionManual(inputValue)"
+                />
+            </div>
+        </xpath>
+    </t>
+</templates>
