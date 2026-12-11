@@ -10,6 +10,8 @@ from odoo.exceptions import UserError
 
 from odoo.addons.analytic.tests.common import AnalyticCommon
 
+from ..hooks import uninstall_hook
+
 
 class TestAccountAnalyticRecursion(AnalyticCommon):
     @classmethod
@@ -335,3 +337,9 @@ class TestAccountAnalyticRecursion(AnalyticCommon):
         self.assertEqual(self.analytic_grandchild.level, 0)
         self.assertEqual(self.analytic_son.level, 1)
         self.assertEqual(self.analytic_parent1.level, 2)
+
+    def test_uninstall_hook(self):
+        action = self.env.ref("analytic.account_analytic_line_action")
+        self.assertIn("child_of", action.domain)
+        uninstall_hook(self.env)
+        self.assertEqual(action.domain, "[('auto_account_id','=', active_id)]")
