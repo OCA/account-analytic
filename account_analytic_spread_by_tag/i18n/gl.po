@@ -6,87 +6,107 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_analytic_spread_by_tag
 #: model:ir.model,name:account_analytic_spread_by_tag.model_account_analytic_account
+#, fuzzy
 msgid "Analytic Account"
-msgstr ""
+msgstr "Conta analítica"
 
 #. module: account_analytic_spread_by_tag
 #: model:ir.model.fields,field_description:account_analytic_spread_by_tag.field_account_analytic_tag__spread_filter_analytic_account_ids
+#, fuzzy
 msgid "Analytic Accounts"
-msgstr ""
+msgstr "Contas analíticas"
 
 #. module: account_analytic_spread_by_tag
 #: model:ir.model,name:account_analytic_spread_by_tag.model_account_analytic_tag
+#, fuzzy
 msgid "Analytic Tags"
-msgstr ""
+msgstr "Etiquetas analíticas"
 
 #. module: account_analytic_spread_by_tag
 #: model:ir.model.fields.selection,name:account_analytic_spread_by_tag.selection__account_analytic_tag__spread_filter_operation__exclude
+#, fuzzy
 msgid "Exclude"
-msgstr ""
+msgstr "Excluír"
 
 #. module: account_analytic_spread_by_tag
 #: model:ir.model.fields,help:account_analytic_spread_by_tag.field_account_analytic_tag__to_spread
+#, fuzzy
 msgid ""
 "If enabled, the move line amounts using this tag will be spread across"
 "             all the analytic accounts that use this same tag."
 msgstr ""
+"Se está activado, os importes das liñas de asento que utilicen esta etiqueta "
+"repartiranse entre              todas as contas analíticas que utilicen esta "
+"mesma etiqueta."
 
 #. module: account_analytic_spread_by_tag
 #: model:ir.model.fields.selection,name:account_analytic_spread_by_tag.selection__account_analytic_tag__spread_filter_operation__include
+#, fuzzy
 msgid "Include"
-msgstr ""
+msgstr "Incluír"
 
 #. module: account_analytic_spread_by_tag
 #: model:ir.model,name:account_analytic_spread_by_tag.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_analytic_spread_by_tag
 #: model:ir.model.fields,field_description:account_analytic_spread_by_tag.field_account_analytic_account__mapped_analytic_tag_ids
+#, fuzzy
 msgid "Mapped Analytic Tag"
-msgstr ""
+msgstr "Asignación de liñas analíticas"
 
 #. module: account_analytic_spread_by_tag
 #: model:ir.model.fields,field_description:account_analytic_spread_by_tag.field_account_analytic_tag__spread_filter_operation
+#, fuzzy
 msgid "Operation"
-msgstr ""
+msgstr "Operación"
 
 #. module: account_analytic_spread_by_tag
 #: model:ir.model.fields,field_description:account_analytic_spread_by_tag.field_account_analytic_tag__to_spread
+#, fuzzy
 msgid "Spread analytic amounts"
-msgstr ""
+msgstr "Distribuir importes por etiqueta"
 
 #. module: account_analytic_spread_by_tag
 #: model_terms:ir.ui.view,arch_db:account_analytic_spread_by_tag.account_analytic_acount_spread_form_view
+#, fuzzy
 msgid "Spreading"
-msgstr ""
+msgstr "Distribución"
 
 #. module: account_analytic_spread_by_tag
 #: model_terms:ir.ui.view,arch_db:account_analytic_spread_by_tag.account_analytic_tag_spread_form_view
+#, fuzzy
 msgid "Spreading Configuration"
-msgstr ""
+msgstr "Configuración da distribución"
 
 #. module: account_analytic_spread_by_tag
 #: model_terms:ir.ui.view,arch_db:account_analytic_spread_by_tag.account_analytic_tag_spread_form_view
+#, fuzzy
 msgid "Spreading Filters"
-msgstr ""
+msgstr "Filtros de distribución"
 
 #. module: account_analytic_spread_by_tag
 #: model_terms:ir.ui.view,arch_db:account_analytic_spread_by_tag.account_analytic_acount_spread_form_view
+#, fuzzy
 msgid "Tags Mapping"
-msgstr ""
+msgstr "Asignación de etiquetas"
 
 #. module: account_analytic_spread_by_tag
 #: model_terms:ir.ui.view,arch_db:account_analytic_spread_by_tag.account_analytic_tag_spread_search_view
+#, fuzzy
 msgid "To Spread"
-msgstr ""
+msgstr "Para distribuír"
