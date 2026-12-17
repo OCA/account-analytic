@@ -9,7 +9,7 @@
         <field name="model">product.product</field>
         <field name="inherit_id" ref="product.product_normal_form_view" />
         <field name="arch" type="xml">
-            <group name="properties" position="after">
+            <group name="accounting" position="after">
                 <group name="analytic" string="Analytic">
                     <field name="analytic_distribution_model_ids">
                         <list open_form_view="True" editable="top">
@@ -46,7 +46,7 @@
         <field name="model">product.category</field>
         <field name="inherit_id" ref="account.view_category_property_form" />
         <field name="arch" type="xml">
-            <group name="account_property" position="after">
+            <page name="accounting" position="inside">
                 <group name="analytic" string="Analytic">
                     <field name="analytic_distribution_model_ids">
                         <list open_form_view="True" editable="top">
@@ -75,7 +75,7 @@
                         </list>
                     </field>
                 </group>
-            </group>
+            </page>
         </field>
     </record>
 </odoo>
