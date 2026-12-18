@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- Every account gets one revenue and one expense line a month for the
+         last twelve months, with a seasonal variation, on the demo revenue and
+         expenses financial accounts. They are created through the accounts: a
+         <function> calling account.analytic.line.create() would depend on the
+         decorator of the last override of create(). -->
+    <record id="account_public_city_hall" model="account.analytic.account">
+        <field name="name">City Hall ERP</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_public_sector" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 24) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 9000), (-1, 6200))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_public_school" model="account.analytic.account">
+        <field name="name">School Network ERP</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_public_sector" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 21) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 4500), (-1, 3300))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_impl_cooperative" model="account.analytic.account">
+        <field name="name">Cooperative ERP</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_implementations" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 24) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 7000), (-1, 4600))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_impl_retail" model="account.analytic.account">
+        <field name="name">Retail Chain ERP</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_implementations" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 19) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 5500), (-1, 4100))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_dev_connector" model="account.analytic.account">
+        <field name="name">E-commerce Connector</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_developments" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 21) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 3800), (-1, 2500))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_dev_reports" model="account.analytic.account">
+        <field name="name">Custom Reports</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_developments" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 19) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 2100), (-1, 1200))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_training_online" model="account.analytic.account">
+        <field name="name">Online Courses</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_training" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 23) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 1800), (-1, 700))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_training_onsite" model="account.analytic.account">
+        <field name="name">On-site Workshops</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_training" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 23) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 2600), (-1, 1500))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_rd_platform" model="account.analytic.account">
+        <field name="name">Internal Platform</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_rd" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 19) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 0), (-1, 2400))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_licenses_saas" model="account.analytic.account">
+        <field name="name">SaaS Subscriptions</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_licenses" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 21) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 6400), (-1, 2200))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_hardware_pos" model="account.analytic.account">
+        <field name="name">Point of Sale Kits</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_hardware" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 20) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 3100), (-1, 2500))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_admin" model="account.analytic.account">
+        <field name="name">Administration and Finance</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_administration" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 13) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 0), (-1, 3900))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+    <record id="account_facilities" model="account.analytic.account">
+        <field name="name">Office and Utilities</field>
+        <field name="plan_id" ref="account_analytic_plan_level.plan_facilities" />
+        <field name="company_id" ref="base.main_company" />
+        <field
+            name="line_ids"
+            eval="[
+                Command.create({
+                    'name': 'Monthly revenue' if sign &gt; 0 else 'Monthly expenses',
+                    'company_id': ref('base.main_company'),
+                    'general_account_id': ref('account_analytic_plan_level.account_demo_' + ('revenue' if sign &gt; 0 else 'expenses')),
+                    'date': (datetime.today().date().replace(day=15) - relativedelta(months=month)).isoformat(),
+                    'amount': sign * round(amount * (1 + ((month * 37 + 18) % 11 - 5) / 20.0), 2),
+                })
+                for sign, amount in ((1, 0), (-1, 2100))
+                if amount
+                for month in range(12)
+            ]"
+        />
+    </record>
+</odoo>
