@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- Financial accounts of the demo analytic lines, whatever the chart of
+         accounts installed -->
+    <record id="account_demo_revenue" model="account.account">
+        <field name="name">Plan Levels Demo Revenue</field>
+        <field name="code">PLD700</field>
+        <field name="account_type">income</field>
+    </record>
+    <record id="account_demo_expenses" model="account.account">
+        <field name="name">Plan Levels Demo Expenses</field>
+        <field name="code">PLD600</field>
+        <field name="account_type">expense</field>
+    </record>
+</odoo>
