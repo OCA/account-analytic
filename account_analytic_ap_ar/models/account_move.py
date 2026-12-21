@@ -1,139 +1,102 @@
 # Copyright 2024 ForgeFlow S.L.
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 
-from odoo import models
+from collections import defaultdict
+
+from odoo import api, models
+from odoo.tools import frozendict
+
+# Amounts of the needed terms, with the currency they are expressed in.
+TERM_AMOUNT_FIELDS = {
+    "balance": "company",
+    "amount_currency": "move",
+    "discount_balance": "company",
+    "discount_amount_currency": "move",
+}
 
 
 class AccountMove(models.Model):
     _inherit = "account.move"
 
-    def get_candidate_vals_update(self, date_maturity, amount_currency, balance):
-        res = super().get_candidate_vals_update(date_maturity, amount_currency, balance)
-        analytic_account = self.env.context.get("analytic_account", False)
-        if analytic_account:
-            res.update(analytic_account_id=analytic_account.id)
-        else:
-            res.update(analytic_account_id=False)
+    @api.model
+    def _get_term_analytic_key(self, analytic_distribution):
+        """Hashable value of an analytic distribution, to be used in the keys
+        of the payment term lines."""
+        return frozendict(analytic_distribution) if analytic_distribution else False
+
+    @api.depends("invoice_line_ids.analytic_distribution")
+    def _compute_needed_terms(self):
+        res = super()._compute_needed_terms()
+        for move in self:
+            if move.is_invoice(include_receipts=True) and move.needed_terms:
+                move.needed_terms = move._split_needed_terms_by_analytic(
+                    move.needed_terms
+                )
         return res
 
-    def get_payment_term_candidate_vals(
-        self, balance, amount_currency, date_maturity, account
-    ):
-        candidate = super().get_payment_term_candidate_vals(
-            balance, amount_currency, date_maturity, account
-        )
-        analytic_account = self.env.context.get("analytic_account", False)
-        if analytic_account:
-            candidate.update(analytic_account_id=analytic_account.id)
-        else:
-            candidate.update(analytic_account_id=False)
-        return candidate
+    def _can_split_terms_by_analytic(self):
+        """The early payment discount of the core expects a single
+        receivable/payable line."""
+        self.ensure_one()
+        return not self.invoice_payment_term_id.early_discount
 
-    def post_process_term_lines(
-        self,
-        _get_payment_terms_computation_date,
-        _get_payment_terms_account,
-        _compute_payment_terms,
-        _compute_diff_payment_terms_lines,
-    ):
-        analytic_model = self.env["account.analytic.account"]
-        new_terms_lines = False
-        if self:
-            any_analytic_ids = self.invoice_line_ids.mapped("analytic_account_id").ids
-            if not any_analytic_ids:
-                return super().post_process_term_lines(
-                    _get_payment_terms_computation_date,
-                    _get_payment_terms_account,
-                    _compute_payment_terms,
-                    _compute_diff_payment_terms_lines,
-                )
-            else:
-                all_analytic_accounts = [
-                    analytic_model.browse(aid) for aid in any_analytic_ids
-                ]
-                if len(
-                    self.invoice_line_ids.filtered(
-                        lambda l: l.analytic_account_id == analytic_model
-                    )
-                ):
-                    all_analytic_accounts.insert(0, analytic_model)
+    def _get_analytic_term_weights(self):
+        """Total amount of the invoice lines of each analytic distribution."""
+        self.ensure_one()
+        weights = defaultdict(float)
+        for line in self.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        ):
+            key = self._get_term_analytic_key(line.analytic_distribution)
+            weights[key] += line.price_total
+        return weights
+
+    def _split_needed_terms_by_analytic(self, needed_terms):
+        """Split every payment term line by the analytic distribution of the
+        invoice lines, in proportion to their amount (taxes included), and set
+        that distribution on each of them."""
+        self.ensure_one()
+        currency = (
+            self.currency_id or self.journal_id.currency_id or self.company_currency_id
+        )
+        weights = {
+            key: weight
+            for key, weight in self._get_analytic_term_weights().items()
+            if not currency.is_zero(weight)
+        }
+        if not self._can_split_terms_by_analytic():
+            weights = {False: sum(weights.values())} if len(weights) > 1 else weights
+        total = sum(weights.values())
+        if len(weights) <= 1 or currency.is_zero(total):
+            analytic = next(iter(weights)) if len(weights) == 1 else False
+            return {
+                frozendict({**key, "analytic_distribution": analytic}): values
+                for key, values in needed_terms.items()
+            }
+        currencies = {
+            "company": self.company_currency_id,
+            "move": currency,
+        }
+        groups = list(weights.items())
+        split_terms = {}
+        for key, values in needed_terms.items():
+            remaining = {
+                fname: values[fname] for fname in TERM_AMOUNT_FIELDS if fname in values
+            }
+            for index, (analytic, weight) in enumerate(groups):
+                if index == len(groups) - 1:
+                    amounts = remaining
                 else:
-                    pass
-        else:
-            return super().post_process_term_lines(
-                _get_payment_terms_computation_date,
-                _get_payment_terms_account,
-                _compute_payment_terms,
-                _compute_diff_payment_terms_lines,
-            )
-        for aa in all_analytic_accounts:
-            existing_terms_lines = self.line_ids.filtered(
-                lambda line: line.account_id.user_type_id.type
-                in ("receivable", "payable")
-                and (
-                    line.analytic_account_id == aa
-                    # this or is to prevent error when manually editing and removing the AA
-                    or line.analytic_account_id not in all_analytic_accounts
-                )
-            )
-            invoice_lines = self.invoice_line_ids.filtered(
-                lambda line: line.analytic_account_id == aa
-            )
-            invoices_balance = sum(invoice_lines.mapped("balance"))
-            aa_total_balance = invoices_balance
-            total_amount_currency = invoices_balance
-            taxes = invoice_lines.mapped("tax_ids")
-            for tax in taxes:
-                (
-                    tax_balance,
-                    tax_amount_currency,
-                ) = self._get_tax_balance_by_analytic_account_and_tax(aa, tax)
-                invoice_lines_with_same_tax = self.line_ids.filtered(
-                    lambda line: tax._origin.id in line.tax_ids.ids
-                )  # this works for newId and saved ones
-                total_invoice_balance_for_same_tax = sum(
-                    invoice_lines_with_same_tax.mapped("balance")
-                )
-                try:
-                    percentage = invoices_balance / total_invoice_balance_for_same_tax
-                except ZeroDivisionError:
-                    percentage = 1
-                aa_total_balance += tax_balance * percentage
-                total_amount_currency += tax_amount_currency * percentage
-
-            computation_date = _get_payment_terms_computation_date(self)
-            account = _get_payment_terms_account(self, existing_terms_lines)
-            to_compute = _compute_payment_terms(
-                self, computation_date, aa_total_balance, total_amount_currency
-            )
-
-            if new_terms_lines:
-                new_terms_lines += _compute_diff_payment_terms_lines(
-                    self.with_context(analytic_account=aa),
-                    existing_terms_lines,
-                    account,
-                    to_compute,
-                )
-            else:
-                new_terms_lines = _compute_diff_payment_terms_lines(
-                    self.with_context(analytic_account=aa),
-                    existing_terms_lines,
-                    account,
-                    to_compute,
-                )
-
-            # Remove old terms lines that are no longer needed.
-            self.line_ids -= existing_terms_lines - new_terms_lines
-
-        if new_terms_lines:
-            self.payment_reference = new_terms_lines[-1].name or ""
-            self.invoice_date_due = new_terms_lines[-1].date_maturity
-        return True
-
-    def _get_tax_balance_by_analytic_account_and_tax(self, aa, tax):
-        tax_lines = self.line_ids.filtered("tax_line_id").filtered(
-            lambda l: l.tax_line_id.id in tax.ids
-        )
-        tax_balance = sum(tax_lines.mapped("balance"))
-        tax_amount_currency = sum(tax_lines.mapped("amount_currency"))
-        return tax_balance, tax_amount_currency
+                    amounts = {
+                        fname: currencies[TERM_AMOUNT_FIELDS[fname]].round(
+                            values[fname] * weight / total
+                        )
+                        for fname in remaining
+                    }
+                    remaining = {
+                        fname: amount - amounts[fname]
+                        for fname, amount in remaining.items()
+                    }
+                split_key = frozendict({**key, "analytic_distribution": analytic})
+                split_terms[split_key] = {**values, **amounts}
+        return split_terms
