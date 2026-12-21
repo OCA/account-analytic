@@ -32,9 +32,14 @@ Account Analytic AP AR
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module split receivable and payable journal items by analytic
-account. This is required in companies managed by projects where the
-invoices involve different projects.
+This module splits the receivable and payable journal items of an
+invoice by the analytic distribution of its lines, and sets that
+distribution on each of them. This is required in companies managed by
+projects where the invoices involve different projects.
+
+Each receivable or payable journal item gets the share of the invoice
+lines of its analytic distribution, taxes included. When the invoice has
+a payment term with several installments, every installment is split.
 
 **Table of contents**
 
@@ -44,8 +49,11 @@ invoices involve different projects.
 Known issues / Roadmap
 ======================
 
-The tax receivable line goes to the last invoice line. If required to be
-distributed among all the lines then you have to distribute it somehow
+- The receivable and payable journal items get analytic items when the
+  invoice is posted, as any journal item with an analytic distribution.
+- With a payment term with an early payment discount, the receivable or
+  payable journal item is not split by analytic distribution, as the
+  early payment discount of the core expects a single one.
 
 Bug Tracker
 ===========
@@ -63,7 +71,7 @@ Credits
 Authors
 -------
 
-* ForgeFLow
+* ForgeFlow
 
 Contributors
 ------------
