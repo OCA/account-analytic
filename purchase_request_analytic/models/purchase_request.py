@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, fields, models
+from odoo.tools import SQL
 
 
 class PurchaseRequest(models.Model):
@@ -39,3 +40,9 @@ class PurchaseRequest(models.Model):
         """Set this requests's distribution on all of its lines."""
         for pr in self.filtered("analytic_distribution"):
             pr.line_ids.analytic_distribution = pr.analytic_distribution
+
+    def _get_count_id(self, query):
+        """Allow grouping the requests by analytic distribution."""
+        if query.table == "purchase_request":
+            return SQL("id")
+        return super()._get_count_id(query)
