@@ -25,12 +25,15 @@ class TestPurchaseRequestAnalytic(TransactionCase):
                 "plan_id": cls.analytic_plan.id,
             }
         )
+        cls.product = cls.env["product.product"].create(
+            {"name": "Test Product", "type": "consu"}
+        )
         cls.analytic_distribution = {str(cls.analytic_account.id): 100}
         cls.analytic_distribution2 = {str(cls.analytic_account2.id): 100}
 
     def test_analytic_distribution(self):
         """The analytic distribution on the request is propagated to its lines"""
-        product_id = self.env.ref("product.product_product_9")
+        product_id = self.product
         pr = self.env["purchase.request"].create(
             {
                 "requested_by": self.env.user.id,
@@ -55,7 +58,7 @@ class TestPurchaseRequestAnalytic(TransactionCase):
 
     def test_all_analytic_accounts(self):
         """The distribution assigned to all the lines is assigned to the request"""
-        product_id = self.env.ref("product.product_product_9")
+        product_id = self.product
         pr = self.env["purchase.request"].create(
             {
                 "requested_by": self.env.user.id,
@@ -92,7 +95,7 @@ class TestPurchaseRequestAnalytic(TransactionCase):
 
         If any distribution was set on the request, it is unset.
         """
-        product_id = self.env.ref("product.product_product_9")
+        product_id = self.product
         pr = self.env["purchase.request"].create(
             {
                 "requested_by": self.env.user.id,
