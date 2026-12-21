@@ -5,9 +5,8 @@
     "name": "Account Analytic AP AR",
     "version": "15.0.1.0.0",
     "category": "Analytic Accounting",
-    "summary": "Adds the analytic account in the receivable and payable journal "
-    "items",
-    "author": "ForgeFLow," "Odoo Community Association (OCA)",
+    "summary": "Adds the analytic account in the receivable and payable journal items",
+    "author": "ForgeFLow,Odoo Community Association (OCA)",
     "maintainer": "OCA",
     "website": "https://github.com/OCA/account-analytic",
     "license": "LGPL-3",
