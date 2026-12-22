@@ -1,6 +1,7 @@
 # Copyright 2024 ForgeFlow S.L.
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
 from odoo import Command
+from odoo.exceptions import UserError
 from odoo.tests import Form, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -208,3 +209,17 @@ class TestAccountAnalyticApAr(AccountTestInvoicingCommon):
         self.assertAlmostEqual(wizard.amount, invoice.amount_total, places=2)
         wizard._create_payments()
         self.assertEqual(invoice.payment_state, "paid")
+
+    def test_08_posted_invoice_analytic_change(self):
+        invoice = self._create_invoice(
+            [
+                (self.product_a, self.distribution1),
+                (self.product_b, self.distribution2),
+            ]
+        )
+        invoice.action_post()
+        line = invoice.invoice_line_ids.filtered(
+            lambda line: line.analytic_distribution == self.distribution2
+        )
+        with self.assertRaisesRegex(UserError, "Reset it to draft first"):
+            line.analytic_distribution = self.distribution1
