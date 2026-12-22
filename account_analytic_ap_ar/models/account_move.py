@@ -4,6 +4,7 @@
 from collections import defaultdict
 
 from odoo import api, models
+from odoo.exceptions import UserError
 from odoo.tools import frozendict
 
 # Amounts of the needed terms, with the currency they are expressed in.
@@ -32,7 +33,31 @@ class AccountMove(models.Model):
                 move.needed_terms = move._split_needed_terms_by_analytic(
                     move.needed_terms
                 )
+                move._check_posted_term_analytic_split()
         return res
+
+    def _check_posted_term_analytic_split(self):
+        """The receivable/payable lines of a posted invoice cannot be created or
+        deleted, so block any change of analytic distribution that would split
+        them differently."""
+        self.ensure_one()
+        if self.state != "posted":
+            return
+        current = {
+            self._get_term_analytic_key(line.analytic_distribution)
+            for line in self.line_ids
+            if line.display_type == "payment_term"
+        }
+        needed = {key.get("analytic_distribution") for key in self.needed_terms}
+        if current != needed:
+            raise UserError(
+                self.env._(
+                    "You cannot change the analytic distribution of the lines of "
+                    "the posted invoice %s, as it would change how its "
+                    "receivable/payable lines are split. Reset it to draft first.",
+                    self.display_name,
+                )
+            )
 
     def _can_split_terms_by_analytic(self):
         """The early payment discount of the core expects a single
