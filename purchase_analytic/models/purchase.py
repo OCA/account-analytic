@@ -18,9 +18,10 @@ class PurchaseOrder(models.Model):
         If no lines exist, respect the value given by the user.
         """
         for po in self:
-            if po.order_line:
-                al = po.order_line[0].analytic_distribution or False
-                for ol in po.order_line:
+            order_lines = po.order_line.filtered(lambda x: not x.display_type)
+            if order_lines:
+                al = order_lines[0].analytic_distribution or False
+                for ol in order_lines:
                     if ol.analytic_distribution != al:
                         al = False
                         break
@@ -30,12 +31,14 @@ class PurchaseOrder(models.Model):
         """When setting the analytic distribution`, apply it to all order lines."""
         for po in self:
             if po.analytic_distribution:
-                po.order_line.write({"analytic_distribution": po.analytic_distribution})
+                po.order_line.filtered(lambda x: not x.display_type).write(
+                    {"analytic_distribution": po.analytic_distribution}
+                )
 
     @api.onchange("analytic_distribution")
     def _onchange_analytic_distribution(self):
         """When changing the analytic distribution, apply it to all order lines."""
         if self.analytic_distribution:
-            self.order_line.update(
+            self.order_line.filtered(lambda x: not x.display_type).update(
                 {"analytic_distribution": self.analytic_distribution}
             )
