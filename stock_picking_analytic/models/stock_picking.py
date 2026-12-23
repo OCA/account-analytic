@@ -36,6 +36,7 @@ class StockPicking(models.Model):
                         THEN picking.original_analytic_distribution
                     WHEN
                         COUNT(DISTINCT move.analytic_distribution) = 1
+                        AND COUNT(move.analytic_distribution) = COUNT(move.id)
                         THEN (
                             ARRAY_AGG(move.analytic_distribution)
                             FILTER (WHERE move.analytic_distribution IS NOT NULL)
