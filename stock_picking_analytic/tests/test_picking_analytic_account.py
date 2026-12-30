@@ -118,3 +118,26 @@ class TestStockAnalytic(TransactionCase):
         self.assertFalse(
             picking.analytic_distribution,
         )
+
+    def test_compute_move_without_analytic_distribution(self):
+        """Add a move without analytic distribution
+        Check if no analytic distribution is set
+        """
+        picking = self.picking
+        picking.analytic_distribution = self.analytic_distribution
+        picking.write(
+            {
+                "move_ids_without_package": [
+                    Command.create(
+                        {
+                            "name": "move test 2",
+                            "product_id": self.product_id.id,
+                            "product_uom": self.uom_id.id,
+                            "location_id": self.stock_location.id,
+                            "location_dest_id": self.customer_location.id,
+                        },
+                    )
+                ]
+            }
+        )
+        self.assertFalse(picking.analytic_distribution)
