@@ -3,16 +3,17 @@
 
 
 from odoo import Command
-from odoo.tests import Form, TransactionCase
+from odoo.tests import Form
+
+from odoo.addons.product.tests.common import ProductCommon
 
 
-class TestPurchaseAnalytic(TransactionCase):
+class TestPurchaseAnalytic(ProductCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.env.user.groups_id |= cls.env.ref("analytic.group_analytic_accounting")
-        cls.partner = cls.env.ref("base.res_partner_12")
-        cls.product = cls.env.ref("product.product_product_9")
+        cls.partner = cls.env["res.partner"].create({"name": "Test partner"})
         cls.uom = cls.env.ref("uom.product_uom_unit")
         analytic_plan = cls.env["account.analytic.plan"].create({"name": "Plan Test"})
         analytic_account_manual = cls.env["account.analytic.account"].create(
@@ -29,7 +30,14 @@ class TestPurchaseAnalytic(TransactionCase):
                 {
                     "product_id": product.id,
                 }
-            )
+            ),
+            Command.create(
+                {
+                    "display_type": "line_section",
+                    "name": "section",
+                    "product_qty": 0,
+                }
+            ),
         ]
 
     def test_analytic_distribution_with_create(self):
@@ -47,15 +55,19 @@ class TestPurchaseAnalytic(TransactionCase):
         self.add_po_line(po)
         po.analytic_distribution = self.analytic_distribution_manual2
         self.assertEqual(po.analytic_distribution, self.analytic_distribution_manual2)
+        product_line = po.order_line.filtered(lambda x: not x.display_type)
+        section_line = po.order_line - product_line
         self.assertEqual(
-            po.order_line.analytic_distribution, self.analytic_distribution_manual2
+            product_line.analytic_distribution, self.analytic_distribution_manual2
         )
+        self.assertFalse(section_line.analytic_distribution)
 
         # Test clearing analytic distribution with an order line
         po.analytic_distribution = False
         self.assertEqual(
-            po.order_line.analytic_distribution, self.analytic_distribution_manual2
+            product_line.analytic_distribution, self.analytic_distribution_manual2
         )
+        self.assertFalse(section_line.analytic_distribution)
 
     def test_analytic_distribution_with_form(self):
         """Create a purchase order (form)
@@ -78,8 +90,9 @@ class TestPurchaseAnalytic(TransactionCase):
             self.assertEqual(
                 po.analytic_distribution, self.analytic_distribution_manual2
             )
+            product_line = order.order_line.filtered(lambda x: not x.display_type)
             self.assertEqual(
-                po.order_line._field_value.get_vals(order.order_line.id)[
+                po.order_line._field_value.get_vals(product_line.id)[
                     "analytic_distribution"
                 ],
                 self.analytic_distribution_manual2,
@@ -88,7 +101,7 @@ class TestPurchaseAnalytic(TransactionCase):
             # Test clearing analytic distribution with an order line
             po.analytic_distribution = False
             self.assertEqual(
-                po.order_line._field_value.get_vals(order.order_line.id)[
+                po.order_line._field_value.get_vals(product_line.id)[
                     "analytic_distribution"
                 ],
                 self.analytic_distribution_manual2,
